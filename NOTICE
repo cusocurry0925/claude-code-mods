@@ -1,0 +1,8 @@
+This repository mirrors the sample mods in the claude-code/mods directory of
+https://github.com/anthropics/claude-code-playground
+(commit 569c5283d9a0a7ee7938df85bb32e4f48cbb8c86, 2026-10-01).
+
+Original work: Copyright Anthropic, licensed under the Apache License 2.0 (see LICENSE).
+Changes in this mirror: marketplace.json renamed to "claude-code-mods" and its
+owner/description changed so the folder can be added as a remote marketplace;
+this NOTICE and README.md rewritten. Mod code is unchanged.
