@@ -47,3 +47,16 @@ jobs:
             echo "### Synced from upstream ${UP_COMMIT:0:7} (${UP_DATE})"
             git show --stat --format= HEAD
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # 公开仓库 60 天没有提交时，GitHub 会自动停用定时任务。
+  # 每次定时运行时通过 API 重新启用本工作流，保持定时任务一直有效（不产生提交）。
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Keep this scheduled workflow enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/sync-upstream.yml/enable"
